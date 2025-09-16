@@ -1,3 +1,4 @@
+
 import { getPrompts, getCategories } from "@/lib/data";
 import { PromptsDataTable } from "@/components/admin/prompts-data-table";
 import { columns } from "@/components/admin/prompts-table-columns";
@@ -5,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { PlusCircle } from "lucide-react";
 
 export default async function AdminPromptsPage() {
+  console.log('HMR reload');
   const prompts = await getPrompts();
   const categories = await getCategories();
 

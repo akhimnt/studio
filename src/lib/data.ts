@@ -1,4 +1,4 @@
-import { collection, getDocs, query, where, getDoc, doc, limit, orderBy } from 'firebase/firestore';
+import { collection, getDocs, query, where, getDoc, doc, limit, orderBy, QueryConstraint } from 'firebase/firestore';
 import { db } from './firebase';
 import { Prompt, Category, Tag } from '@/lib/types';
 
@@ -7,16 +7,20 @@ import { Prompt, Category, Tag } from '@/lib/types';
 
 export async function getPrompts(filters?: { query?: string, category?: string }): Promise<Prompt[]> {
   const promptsCol = collection(db, 'prompts');
-  const snapshot = await getDocs(promptsCol);
-  let prompts = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Prompt));
-
-  // Sort by isNew flag, new prompts first
-  prompts.sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
+  
+  const constraints: QueryConstraint[] = [];
 
   if (filters?.category && filters.category !== 'all') {
-    prompts = prompts.filter(p => p.categoryId === filters.category);
+    constraints.push(where('categoryId', '==', filters.category));
   }
   
+  constraints.push(orderBy('isNew', 'desc'));
+  
+  const q = query(promptsCol, ...constraints);
+  
+  const snapshot = await getDocs(q);
+  let prompts = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Prompt));
+
   if (filters?.query) {
     const aQuery = filters.query.toLowerCase();
     prompts = prompts.filter(p => 
@@ -72,7 +76,7 @@ export async function getRelatedPrompts(currentPromptId: string, categoryId: str
   const promptsCol = collection(db, 'prompts');
   
   // Get all prompts in the same category
-  const q = query(promptsCol, where('categoryId', '==', categoryId));
+  const q = query(promptsCol, where('categoryId', '==', categoryId), limit(10));
   const snapshot = await getDocs(q);
   
   const categoryPrompts = snapshot.docs
@@ -89,6 +93,7 @@ export async function getRelatedPrompts(currentPromptId: string, categoryId: str
   const seen = new Set(relatedByTag.map(p => p.id));
   
   for (const p of categoryPrompts) {
+    if (relatedPrompts.length >= 4) break;
     if (!seen.has(p.id)) {
       relatedPrompts.push(p);
       seen.add(p.id);
