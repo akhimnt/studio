@@ -2,8 +2,7 @@
 import { getPrompts, getCategories } from "@/lib/data";
 import { PromptsDataTable } from "@/components/admin/prompts-data-table";
 import { columns } from "@/components/admin/prompts-table-columns";
-import { Button } from "@/components/ui/button";
-import { PlusCircle } from "lucide-react";
+import { AddPromptForm } from "@/components/admin/add-prompt-form";
 
 export default async function AdminPromptsPage() {
   console.log('HMR reload');
@@ -14,6 +13,8 @@ export default async function AdminPromptsPage() {
     ...prompt,
     categoryName: categories.find(c => c.id === prompt.categoryId)?.name || 'N/A'
   }));
+  
+  const plainCategories = categories.filter(c => c.id !== 'all').map(({id, name}) => ({id, name}));
 
   return (
     <div className="space-y-8">
@@ -24,10 +25,7 @@ export default async function AdminPromptsPage() {
             Manage all the prompts in the system.
           </p>
         </div>
-        <Button>
-          <PlusCircle className="mr-2 h-4 w-4" />
-          Add Prompt
-        </Button>
+        <AddPromptForm categories={plainCategories} />
       </div>
       <PromptsDataTable columns={columns} data={formattedPrompts} />
     </div>
