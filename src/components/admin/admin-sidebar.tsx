@@ -14,7 +14,6 @@ import {
   SidebarMenuButton,
   SidebarTrigger
 } from "@/components/ui/sidebar";
-import { Button } from "../ui/button";
 
 const menuItems = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
@@ -32,7 +31,7 @@ export function AdminSidebar() {
         <div className="flex w-full items-center justify-between p-2">
             <Link href="/admin"><Logo /></Link>
             <div className="block md:hidden">
-              <SidebarTrigger asChild><Button size="icon" variant="ghost"><Home /></Button></SidebarTrigger>
+              <SidebarTrigger><Home /></SidebarTrigger>
             </div>
         </div>
       </SidebarHeader>
