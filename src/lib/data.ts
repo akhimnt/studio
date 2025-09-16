@@ -8,15 +8,17 @@ import { Prompt, Category, Tag } from '@/lib/types';
 export async function getPrompts(filters?: { query?: string, category?: string }): Promise<Prompt[]> {
   const promptsCol = collection(db, 'prompts');
   
-  let q = query(promptsCol, orderBy('isNew', 'desc'));
-
-  if (filters?.category && filters.category !== 'all') {
-    q = query(q, where('categoryId', '==', filters.category));
-  }
-
-  const snapshot = await getDocs(q);
+  // Fetch all prompts and then filter/sort in code to avoid composite index requirement.
+  const snapshot = await getDocs(promptsCol);
   let prompts = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Prompt));
 
+  // Sort by 'isNew' flag, new prompts first
+  prompts.sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
+
+  if (filters?.category && filters.category !== 'all') {
+    prompts = prompts.filter(p => p.categoryId === filters.category);
+  }
+  
   if (filters?.query) {
     const aQuery = filters.query.toLowerCase();
     prompts = prompts.filter(p => 

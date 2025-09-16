@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { initializeApp, getApps, getApp } from 'firebase/app';
 import { getFirestore } from 'firebase/firestore';
 
@@ -8,7 +7,6 @@ const firebaseConfig = {
   "storageBucket": "studio-8100269280-1fcba.firebasestorage.app",
   "apiKey": "AIzaSyC0JUWyb74NW9vprxcmXySH8mEqTou8YZY",
   "authDomain": "studio-8100269280-1fcba.firebaseapp.com",
-  "measurementId": "",
   "messagingSenderId": "678811844952"
 };
 
