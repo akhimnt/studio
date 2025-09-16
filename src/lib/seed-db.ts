@@ -1,6 +1,6 @@
 'use server';
 
-import { collection, writeBatch, getDocs, query } from 'firebase/firestore';
+import { collection, writeBatch, getDocs, query, doc } from 'firebase/firestore';
 import { db } from './firebase';
 
 const categories = [
