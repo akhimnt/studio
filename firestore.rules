@@ -1,0 +1,32 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Allow reading lists of prompts, categories, and tags
+    match /prompts {
+      allow list: if true;
+    }
+    match /categories {
+      allow list: if true;
+    }
+    match /tags {
+      allow list: if true;
+    }
+
+    // Allow reading individual prompts, categories, and tags by ID
+    match /prompts/{promptId} {
+      allow get: if true;
+    }
+    match /categories/{categoryId} {
+      allow get: if true;
+    }
+    match /tags/{tagId} {
+      allow get: if true;
+    }
+
+    // Deny all writes for now
+    match /{path=**}/documents {
+        allow write: if false;
+    }
+  }
+}
