@@ -7,12 +7,10 @@ import { Prompt, Category, Tag } from '@/lib/types';
 
 export async function getPrompts(filters?: { query?: string, category?: string }): Promise<Prompt[]> {
   const promptsCol = collection(db, 'prompts');
-  
-  // Fetch all prompts and then filter/sort in code to avoid composite index requirement.
   const snapshot = await getDocs(promptsCol);
   let prompts = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Prompt));
 
-  // Sort by 'isNew' flag, new prompts first
+  // Sort by isNew flag, new prompts first
   prompts.sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
 
   if (filters?.category && filters.category !== 'all') {
@@ -73,31 +71,28 @@ export async function getTags(): Promise<Tag[]> {
 export async function getRelatedPrompts(currentPromptId: string, categoryId: string, tags: string[]): Promise<Prompt[]> {
   const promptsCol = collection(db, 'prompts');
   
-  // First, try to find prompts with common tags.
-  let q = query(promptsCol, where('tags', 'array-contains-any', tags), limit(5));
-  let snapshot = await getDocs(q);
+  // Get all prompts in the same category
+  const q = query(promptsCol, where('categoryId', '==', categoryId));
+  const snapshot = await getDocs(q);
   
-  let relatedPrompts = snapshot.docs
+  const categoryPrompts = snapshot.docs
     .map(doc => ({ id: doc.id, ...doc.data() } as Prompt))
     .filter(p => p.id !== currentPromptId);
 
-  // If not enough prompts with common tags, find prompts in the same category.
-  if (relatedPrompts.length < 4) {
-    q = query(promptsCol, where('categoryId', '==', categoryId), limit(5));
-    snapshot = await getDocs(q);
-    
-    const categoryPrompts = snapshot.docs
-      .map(doc => ({ id: doc.id, ...doc.data() } as Prompt))
-      .filter(p => p.id !== currentPromptId);
+  // Find prompts with common tags from within the same category
+  const relatedByTag = categoryPrompts.filter(p => 
+    p.tags.some(tag => tags.includes(tag))
+  );
 
-    // Combine and remove duplicates
-    relatedPrompts = [...relatedPrompts, ...categoryPrompts];
-    const seen = new Set();
-    relatedPrompts = relatedPrompts.filter(p => {
-      const duplicate = seen.has(p.id);
+  // Combine and remove duplicates, prioritizing prompts with matching tags.
+  const relatedPrompts = [...relatedByTag];
+  const seen = new Set(relatedByTag.map(p => p.id));
+  
+  for (const p of categoryPrompts) {
+    if (!seen.has(p.id)) {
+      relatedPrompts.push(p);
       seen.add(p.id);
-      return !duplicate;
-    });
+    }
   }
   
   return relatedPrompts.slice(0, 4);
