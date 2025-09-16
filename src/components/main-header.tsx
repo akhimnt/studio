@@ -20,7 +20,8 @@ export function MainHeader() {
   
   const navLinkClass = (href: string) => cn(
     navigationMenuTriggerStyle(),
-    pathname === href && "bg-accent/50"
+    "bg-transparent",
+    pathname === href && "bg-accent text-accent-foreground"
   );
 
   return (
@@ -33,16 +34,16 @@ export function MainHeader() {
           <NavigationMenu className="hidden sm:flex">
             <NavigationMenuList>
               <NavigationMenuItem>
-                <Link href="/" legacyBehavior passHref>
-                  <NavigationMenuLink className={navLinkClass("/")}>
-                    Home
+                <Link href="/" passHref>
+                  <NavigationMenuLink asChild>
+                    <span className={navLinkClass('/')}>Home</span>
                   </NavigationMenuLink>
                 </Link>
               </NavigationMenuItem>
               <NavigationMenuItem>
-                <Link href="/compatibility-checker" legacyBehavior passHref>
-                  <NavigationMenuLink className={navLinkClass("/compatibility-checker")}>
-                    Compatibility
+                <Link href="/compatibility-checker" passHref>
+                  <NavigationMenuLink asChild>
+                     <span className={navLinkClass('/compatibility-checker')}>Compatibility</span>
                   </NavigationMenuLink>
                 </Link>
               </NavigationMenuItem>

@@ -40,18 +40,16 @@ export function AdminSidebar() {
         <SidebarMenu>
           {menuItems.map((item) => (
             <SidebarMenuItem key={item.label}>
-              <Link href={item.href} legacyBehavior passHref>
+              <Link href={item.href} passHref>
                   <SidebarMenuButton
-                    asChild
+                    as="a"
                     isActive={pathname === item.href}
                     tooltip={{ children: item.label }}
                     aria-disabled={item.disabled}
                     className={item.disabled ? "cursor-not-allowed opacity-50" : ""}
                   >
-                    <a>
                       <item.icon />
                       <span>{item.label}</span>
-                    </a>
                   </SidebarMenuButton>
               </Link>
             </SidebarMenuItem>
