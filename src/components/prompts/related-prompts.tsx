@@ -7,8 +7,8 @@ interface RelatedPromptsProps {
   tags: string[];
 }
 
-export function RelatedPrompts({ currentPromptId, categoryId, tags }: RelatedPromptsProps) {
-  const relatedPrompts = getRelatedPrompts(currentPromptId, categoryId, tags);
+export async function RelatedPrompts({ currentPromptId, categoryId, tags }: RelatedPromptsProps) {
+  const relatedPrompts = await getRelatedPrompts(currentPromptId, categoryId, tags);
 
   if (relatedPrompts.length === 0) {
     return null;

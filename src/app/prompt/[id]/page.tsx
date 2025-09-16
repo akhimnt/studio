@@ -13,7 +13,7 @@ type Props = {
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const prompt = getPromptById(params.id);
+  const prompt = await getPromptById(params.id);
 
   if (!prompt) {
     return {
@@ -27,9 +27,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default function PromptPage({ params }: Props) {
-  const prompt = getPromptById(params.id);
-  const categories = getCategories();
+export default async function PromptPage({ params }: Props) {
+  const prompt = await getPromptById(params.id);
+  const categories = await getCategories();
 
   if (!prompt) {
     notFound();

@@ -1,10 +1,10 @@
 import { Suspense } from 'react';
-import { getCategories, getPrompts, getTags } from '@/lib/data';
+import { getCategories, getPrompts } from '@/lib/data';
 import { PromptList } from '@/components/prompts/prompt-list';
 import { PromptFilters } from '@/components/prompts/prompt-filters';
 import { Skeleton } from '@/components/ui/skeleton';
 
-export default function Home({
+export default async function Home({
   searchParams,
 }: {
   searchParams: { q?: string; category?: string };
@@ -12,9 +12,8 @@ export default function Home({
   const query = searchParams.q || '';
   const category = searchParams.category || 'all';
 
-  const prompts = getPrompts({ query, category });
-  const categories = getCategories();
-  const tags = getTags();
+  const prompts = await getPrompts({ query, category });
+  const categories = await getCategories();
 
   return (
     <div className="container mx-auto max-w-7xl px-4 py-8">

@@ -4,9 +4,9 @@ import { columns } from "@/components/admin/prompts-table-columns";
 import { Button } from "@/components/ui/button";
 import { PlusCircle } from "lucide-react";
 
-export default function AdminPromptsPage() {
-  const prompts = getPrompts();
-  const categories = getCategories();
+export default async function AdminPromptsPage() {
+  const prompts = await getPrompts();
+  const categories = await getCategories();
 
   const formattedPrompts = prompts.map(prompt => ({
     ...prompt,
