@@ -1,3 +1,76 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "dev-1",
+      "description": "Abstract code on a dark background",
+      "imageUrl": "https://picsum.photos/seed/dev-1/600/400",
+      "imageHint": "code abstract"
+    },
+    {
+      "id": "dev-2",
+      "description": "A developer working on a laptop",
+      "imageUrl": "https://picsum.photos/seed/dev-2/600/400",
+      "imageHint": "developer coding"
+    },
+    {
+      "id": "dev-3",
+      "description": "A diagram of a database schema",
+      "imageUrl": "https://picsum.photos/seed/dev-3/600/400",
+      "imageHint": "database schema"
+    },
+    {
+      "id": "mkt-1",
+      "description": "Graph showing upward trend",
+      "imageUrl": "https://picsum.photos/seed/mkt-1/600/400",
+      "imageHint": "growth chart"
+    },
+    {
+      "id": "mkt-2",
+      "description": "People collaborating on a marketing campaign",
+      "imageUrl": "https://picsum.photos/seed/mkt-2/600/400",
+      "imageHint": "marketing team"
+    },
+    {
+      "id": "mkt-3",
+      "description": "A social media feed on a phone",
+      "imageUrl": "https://picsum.photos/seed/mkt-3/600/400",
+      "imageHint": "social media"
+    },
+    {
+      "id": "cnt-1",
+      "description": "A person writing in a notebook",
+      "imageUrl": "https://picsum.photos/seed/cnt-1/600/400",
+      "imageHint": "writing notebook"
+    },
+    {
+      "id": "cnt-2",
+      "description": "A vintage typewriter",
+      "imageUrl": "https://picsum.photos/seed/cnt-2/600/400",
+      "imageHint": "typewriter vintage"
+    },
+    {
+      "id": "cnt-3",
+      "description": "A collection of books on a shelf",
+      "imageUrl": "https://picsum.photos/seed/cnt-3/600/400",
+      "imageHint": "books bookshelf"
+    },
+    {
+      "id": "dsn-1",
+      "description": "A color palette swatch",
+      "imageUrl": "https://picsum.photos/seed/dsn-1/600/400",
+      "imageHint": "color palette"
+    },
+    {
+      "id": "dsn-2",
+      "description": "Wireframes of a mobile app",
+      "imageUrl": "https://picsum.photos/seed/dsn-2/600/400",
+      "imageHint": "app wireframe"
+    },
+    {
+      "id": "dsn-3",
+      "description": "A designer sketching on a tablet",
+      "imageUrl": "https://picsum.photos/seed/dsn-3/600/400",
+      "imageHint": "designer sketching"
+    }
+  ]
 }

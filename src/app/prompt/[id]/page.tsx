@@ -1,0 +1,85 @@
+import { notFound } from 'next/navigation';
+import { Metadata } from 'next';
+import { getPromptById, getCategories } from '@/lib/data';
+import { Badge } from '@/components/ui/badge';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { PromptCopyButton } from '@/components/prompts/prompt-copy-button';
+import { RelatedPrompts } from '@/components/prompts/related-prompts';
+import { Separator } from '@/components/ui/separator';
+import { Layers, Tag } from 'lucide-react';
+
+type Props = {
+  params: { id: string };
+};
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const prompt = getPromptById(params.id);
+
+  if (!prompt) {
+    return {
+      title: 'Prompt Not Found',
+    };
+  }
+
+  return {
+    title: `${prompt.title} | PromptVerse`,
+    description: prompt.prompt.substring(0, 150) + '...',
+  };
+}
+
+export default function PromptPage({ params }: Props) {
+  const prompt = getPromptById(params.id);
+  const categories = getCategories();
+
+  if (!prompt) {
+    notFound();
+  }
+
+  const category = categories.find((c) => c.id === prompt.categoryId);
+
+  return (
+    <div className="container mx-auto max-w-4xl py-8">
+      <Card>
+        <CardHeader>
+          <CardTitle className="font-headline text-3xl font-extrabold tracking-tight lg:text-4xl">
+            {prompt.title}
+          </CardTitle>
+          <div className="flex flex-wrap items-center gap-4 pt-2 text-sm text-muted-foreground">
+            {category && (
+              <div className="flex items-center gap-2">
+                <Layers className="h-4 w-4" />
+                <span>{category.name}</span>
+              </div>
+            )}
+            <div className="flex items-center gap-2">
+              <Tag className="h-4 w-4" />
+              <div className="flex flex-wrap gap-1">
+                {prompt.tags.map((tag) => (
+                  <Badge key={tag} variant="secondary">
+                    {tag}
+                  </Badge>
+                ))}
+              </div>
+            </div>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <Separator className="my-4" />
+          <p className="mb-6 text-lg font-semibold text-foreground">The Prompt:</p>
+          <div className="prose prose-lg dark:prose-invert max-w-none rounded-md border bg-muted p-6">
+            <p>{prompt.prompt}</p>
+          </div>
+          <div className="mt-6">
+            <PromptCopyButton textToCopy={prompt.prompt} />
+          </div>
+        </CardContent>
+      </Card>
+
+      <RelatedPrompts
+        currentPromptId={prompt.id}
+        categoryId={prompt.categoryId}
+        tags={prompt.tags}
+      />
+    </div>
+  );
+}
