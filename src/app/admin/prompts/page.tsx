@@ -5,14 +5,17 @@ import { columns } from "@/components/admin/prompts-table-columns";
 import { AddPromptForm } from "@/components/admin/add-prompt-form";
 
 export default async function AdminPromptsPage() {
-  console.log('HMR reload');
   const prompts = await getPrompts();
   const categories = await getCategories();
 
-  const formattedPrompts = prompts.map(prompt => ({
-    ...prompt,
-    categoryName: categories.find(c => c.id === prompt.categoryId)?.name || 'N/A'
-  }));
+  const formattedPrompts = prompts.map(prompt => {
+    const plainPrompt = JSON.parse(JSON.stringify(prompt));
+    return {
+      ...plainPrompt,
+      categoryName: categories.find(c => c.id === prompt.categoryId)?.name || 'N/A',
+      createdAt: plainPrompt.createdAt ? new Date(plainPrompt.createdAt.seconds * 1000).toLocaleDateString() : 'N/A'
+    };
+  });
   
   const plainCategories = categories.filter(c => c.id !== 'all').map(({id, name}) => ({id, name}));
 
