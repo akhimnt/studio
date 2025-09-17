@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, ChangeEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -38,7 +38,7 @@ import {
 } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2, PlusCircle } from 'lucide-react';
-import type { Category } from '@/lib/types';
+import type { Category, Prompt } from '@/lib/types';
 
 const formSchema = z.object({
   title: z.string().min(5, 'Title must be at least 5 characters.'),
@@ -48,19 +48,19 @@ const formSchema = z.object({
 });
 
 type FormValues = z.infer<typeof formSchema>;
+type NewPromptData = Omit<Prompt, 'id' | 'tags'> & {
+    tags: string[];
+    createdAt: Date;
+}
 
 interface AddPromptFormProps {
   categories: Omit<Category, 'count'>[];
 }
 
-async function createPrompt(promptData: Omit<FormValues, 'tags'> & { tags: string[] }) {
+async function createPrompt(promptData: NewPromptData) {
     try {
         const promptsCol = collection(db, 'prompts');
-        const docRef = await addDoc(promptsCol, {
-            ...promptData,
-            isNew: true,
-            createdAt: new Date(),
-        });
+        const docRef = await addDoc(promptsCol, promptData);
         return { success: true, id: docRef.id };
     } catch (error) {
         console.error("Error creating prompt:", error);
@@ -68,12 +68,42 @@ async function createPrompt(promptData: Omit<FormValues, 'tags'> & { tags: strin
     }
 }
 
+const compressAndConvertToWebP = (file: File): Promise<string> => {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = (event) => {
+            const img = new Image();
+            img.src = event.target?.result as string;
+            img.onload = () => {
+                const canvas = document.createElement('canvas');
+                const MAX_WIDTH = 800;
+                const scaleSize = MAX_WIDTH / img.width;
+                canvas.width = MAX_WIDTH;
+                canvas.height = img.height * scaleSize;
+
+                const ctx = canvas.getContext('2d');
+                if (!ctx) return reject('Could not get canvas context');
+                
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                const webpDataUrl = canvas.toDataURL('image/webp', 0.8);
+                resolve(webpDataUrl);
+            };
+            img.onerror = reject;
+        };
+        reader.onerror = reject;
+    });
+};
+
 
 export function AddPromptForm({ categories }: AddPromptFormProps) {
   const [open, setOpen] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const { toast } = useToast();
   const router = useRouter();
+  
+  const [sourceImages, setSourceImages] = useState<string[]>([]);
+  const [outputImage, setOutputImage] = useState<string | undefined>(undefined);
 
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -84,14 +114,40 @@ export function AddPromptForm({ categories }: AddPromptFormProps) {
     },
   });
 
+  const handleSourceImagesChange = async (e: ChangeEvent<HTMLInputElement>) => {
+      if (e.target.files) {
+          const files = Array.from(e.target.files);
+          const compressedImages = await Promise.all(files.map(file => compressAndConvertToWebP(file)));
+          setSourceImages(compressedImages);
+      }
+  };
+
+  const handleOutputImageChange = async (e: ChangeEvent<HTMLInputElement>) => {
+      if (e.target.files && e.target.files[0]) {
+          const compressedImage = await compressAndConvertToWebP(e.target.files[0]);
+          setOutputImage(compressedImage);
+      }
+  };
+
   const onSubmit = async (data: FormValues) => {
     setIsSaving(true);
     const tagsArray = data.tags.split(',').map(tag => tag.trim()).filter(Boolean);
 
-    const result = await createPrompt({
+    const promptData: NewPromptData = {
         ...data,
-        tags: tagsArray
-    });
+        tags: tagsArray,
+        isNew: true,
+        createdAt: new Date(),
+    };
+
+    if (sourceImages.length > 0) {
+        promptData.sourceImages = sourceImages;
+    }
+    if (outputImage) {
+        promptData.outputImage = outputImage;
+    }
+
+    const result = await createPrompt(promptData);
 
     if (result.success) {
         toast({
@@ -100,6 +156,8 @@ export function AddPromptForm({ categories }: AddPromptFormProps) {
         });
         setOpen(false);
         form.reset();
+        setSourceImages([]);
+        setOutputImage(undefined);
         router.refresh();
     } else {
         toast({
@@ -130,7 +188,7 @@ export function AddPromptForm({ categories }: AddPromptFormProps) {
               </DialogDescription>
             </DialogHeader>
 
-            <div className="grid gap-4 py-4">
+            <div className="grid gap-4 py-4 max-h-[70vh] overflow-y-auto pr-2">
               <FormField
                 control={form.control}
                 name="title"
@@ -201,9 +259,26 @@ export function AddPromptForm({ categories }: AddPromptFormProps) {
                     )}
                 />
               </div>
+
+               <FormItem>
+                  <FormLabel>Source Images (optional)</FormLabel>
+                  <FormControl>
+                      <Input type="file" multiple accept="image/*" onChange={handleSourceImagesChange} />
+                  </FormControl>
+                  <FormDescription>Upload one or more source images. They will be compressed and converted to WebP.</FormDescription>
+              </FormItem>
+              
+               <FormItem>
+                  <FormLabel>Output Image (optional)</FormLabel>
+                  <FormControl>
+                      <Input type="file" accept="image/*" onChange={handleOutputImageChange} />
+                  </FormControl>
+                  <FormDescription>Upload the final output image. It will be compressed and converted to WebP.</FormDescription>
+              </FormItem>
+
             </div>
 
-            <DialogFooter>
+            <DialogFooter className="pt-4">
               <Button type="button" variant="outline" onClick={() => setOpen(false)} disabled={isSaving}>
                 Cancel
               </Button>
