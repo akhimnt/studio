@@ -52,20 +52,24 @@ export async function getPromptBySlug(slug: string): Promise<Prompt | undefined>
   if (!slug) {
     return undefined;
   }
-
+  
   try {
     const promptsCol = collection(db, 'prompts');
-    const q = query(promptsCol, where('slug', '==', slug), limit(1));
-    const querySnapshot = await getDocs(q);
+    const snapshot = await getDocs(promptsCol);
+    const prompts = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Prompt));
+    
+    const requestedSlug = slug.toLowerCase().trim();
 
-    if (querySnapshot.empty) {
-      return undefined;
-    }
+    const foundPrompt = prompts.find(p => {
+      if (p.slug) {
+        return p.slug.toLowerCase().trim() === requestedSlug;
+      }
+      return false;
+    });
 
-    const promptDoc = querySnapshot.docs[0];
-    return { id: promptDoc.id, ...promptDoc.data() } as Prompt;
+    return foundPrompt;
   } catch (error) {
-    console.error('[getPromptBySlug] Error querying Firestore:', error);
+    console.error('[getPromptBySlug] Error fetching and filtering prompts:', error);
     return undefined;
   }
 }
