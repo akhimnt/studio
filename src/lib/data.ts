@@ -47,19 +47,32 @@ export async function getPrompts(filters?: { query?: string, category?: string }
 }
 
 export async function getPromptBySlug(slug: string): Promise<Prompt | undefined> {
+  console.log(`[getPromptBySlug] Received slug: '${slug}'`);
+
   if (!slug) {
+    console.log('[getPromptBySlug] Slug is undefined or empty, returning undefined.');
     return undefined;
   }
-  const promptsCol = collection(db, 'prompts');
-  const q = query(promptsCol, where('slug', '==', slug), limit(1));
-  const snapshot = await getDocs(q);
+  try {
+    const promptsCol = collection(db, 'prompts');
+    const q = query(promptsCol, where('slug', '==', slug), limit(1));
+    const snapshot = await getDocs(q);
 
-  if (snapshot.empty) {
+    console.log(`[getPromptBySlug] Firestore query found ${snapshot.size} documents.`);
+
+    if (snapshot.empty) {
+      console.log('[getPromptBySlug] No document found with that slug.');
+      return undefined;
+    }
+
+    const promptDoc = snapshot.docs[0];
+    const promptData = { id: promptDoc.id, ...promptDoc.data() } as Prompt;
+    console.log('[getPromptBySlug] Found and returning prompt:', promptData);
+    return promptData;
+  } catch (error) {
+    console.error('[getPromptBySlug] Error querying Firestore:', error);
     return undefined;
   }
-
-  const promptDoc = snapshot.docs[0];
-  return { id: promptDoc.id, ...promptDoc.data() } as Prompt;
 }
 
 
