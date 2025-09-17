@@ -39,6 +39,8 @@ export default async function PromptPage({ params }: Props) {
   
   const allCategories = await getCategories();
   const category = allCategories.find(c => c.id === prompt.categoryId);
+  
+  const plainPrompt = JSON.parse(JSON.stringify(prompt));
 
   return (
     <div className="container mx-auto max-w-7xl py-8 sm:py-12">
@@ -83,7 +85,7 @@ export default async function PromptPage({ params }: Props) {
               <div className="prose prose-lg dark:prose-invert max-w-none rounded-lg border bg-secondary/50 p-6">
                 <p className="text-base">{prompt.prompt}</p>
                  <div className="mt-4 flex justify-end">
-                   <PromptActions prompt={prompt} />
+                   <PromptActions prompt={plainPrompt} />
                  </div>
               </div>
             </CardContent>
