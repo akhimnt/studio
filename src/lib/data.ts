@@ -13,9 +13,13 @@ export async function getPrompts(filters?: { query?: string, category?: string }
 
   if (filters?.category && filters.category !== 'all') {
     constraints.push(where('categoryId', '==', filters.category));
-    constraints.push(orderBy('isNew', 'desc'));
   }
   
+  // This composite index requires that the orderBy is only used when categoryId is also used.
+  if (filters?.category && filters.category !== 'all') {
+      constraints.push(orderBy('isNew', 'desc'));
+  }
+
   const q = query(promptsCol, ...constraints);
   
   const snapshot = await getDocs(q);
@@ -35,7 +39,8 @@ export async function getPrompts(filters?: { query?: string, category?: string }
     prompts.sort((a, b) => {
       if (a.isNew && !b.isNew) return -1;
       if (!a.isNew && b.isNew) return 1;
-      return 0;
+      // Fallback sort, perhaps by title or another field if createdAt is not available
+      return (a.title || '').localeCompare(b.title || '');
     });
   }
 
@@ -43,6 +48,7 @@ export async function getPrompts(filters?: { query?: string, category?: string }
 }
 
 export async function getPromptBySlug(slug: string): Promise<Prompt | undefined> {
+  if (!slug) return undefined;
   const q = query(collection(db, 'prompts'), where('slug', '==', slug), limit(1));
   const snapshot = await getDocs(q);
   
