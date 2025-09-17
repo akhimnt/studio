@@ -28,9 +28,10 @@ export function PromptCopyButton({ textToCopy, variant = "outline", ...props }: 
   };
 
   return (
-    <Button onClick={handleCopy} variant={variant} className="w-full" {...props}>
+    <Button onClick={handleCopy} variant={variant} {...props}>
       <Copy className="mr-2 h-4 w-4" />
       Copy Prompt
     </Button>
   );
 }
+
