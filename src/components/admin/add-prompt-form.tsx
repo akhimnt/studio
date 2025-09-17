@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { addDoc, collection, getDocs, query, where } from 'firebase/firestore';
+import { addDoc, collection, getDocs, query, where, doc, writeBatch, setDoc } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { Button } from '@/components/ui/button';
 import {
@@ -29,23 +29,18 @@ import {
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2, PlusCircle } from 'lucide-react';
+import { Check, ChevronsUpDown, Loader2, PlusCircle } from 'lucide-react';
 import type { Category } from '@/lib/types';
-import { slugify } from '@/lib/utils';
+import { slugify, cn } from '@/lib/utils';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator } from '@/components/ui/command';
 
 // This represents the raw data from the form
 const formSchema = z.object({
   title: z.string().min(5, 'Title must be at least 5 characters.'),
   prompt: z.string().min(20, 'Prompt text must be at least 20 characters.'),
-  categoryId: z.string({ required_error: 'Please select a category.' }),
+  categoryId: z.string({ required_error: 'Please select or create a category.' }),
   tags: z.string().min(2, 'Please add at least one tag.'),
 });
 
@@ -68,6 +63,30 @@ type NewPromptData = {
 interface AddPromptFormProps {
   categories: Omit<Category, 'count'>[];
 }
+
+async function createNewCategory(categoryName: string): Promise<{id: string, name: string}> {
+    const slug = slugify(categoryName);
+    const categoryRef = doc(db, 'categories', slug);
+    await setDoc(categoryRef, { name: categoryName });
+    return { id: slug, name: categoryName };
+}
+
+async function ensureTagsExist(tagNames: string[]) {
+    const tagsCol = collection(db, 'tags');
+    const batch = writeBatch(db);
+    
+    for (const name of tagNames) {
+        const slug = slugify(name);
+        const q = query(tagsCol, where('name', '==', name.toLowerCase()));
+        const snapshot = await getDocs(q);
+        if (snapshot.empty) {
+            const tagRef = doc(db, 'tags', slug);
+            batch.set(tagRef, { name: name.toLowerCase() });
+        }
+    }
+    await batch.commit();
+}
+
 
 async function createPrompt(promptData: NewPromptData) {
     try {
@@ -108,7 +127,7 @@ const compressAndConvertToWebP = (file: File): Promise<string> => {
 };
 
 
-export function AddPromptForm({ categories }: AddPromptFormProps) {
+export function AddPromptForm({ categories: initialCategories }: AddPromptFormProps) {
   const [open, setOpen] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const { toast } = useToast();
@@ -116,6 +135,8 @@ export function AddPromptForm({ categories }: AddPromptFormProps) {
   
   const [sourceImages, setSourceImages] = useState<string[]>([]);
   const [outputImage, setOutputImage] = useState<string | undefined>(undefined);
+  const [categories, setCategories] = useState(initialCategories);
+  const [openCombobox, setOpenCombobox] = useState(false);
 
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -141,6 +162,13 @@ export function AddPromptForm({ categories }: AddPromptFormProps) {
       }
   };
 
+  const handleCreateCategory = async (categoryName: string) => {
+    const newCategory = await createNewCategory(categoryName);
+    setCategories(current => [...current, newCategory]);
+    form.setValue('categoryId', newCategory.id);
+    setOpenCombobox(false);
+  };
+
   const onSubmit = async (data: FormValues) => {
     setIsSaving(true);
     const tagsArray = data.tags.split(',').map(tag => tag.trim()).filter(Boolean);
@@ -152,17 +180,18 @@ export function AddPromptForm({ categories }: AddPromptFormProps) {
     const querySnapshot = await getDocs(q);
 
     if (!querySnapshot.empty) {
-      // If slug exists, append a short unique ID
       const uniqueId = Math.random().toString(36).substring(2, 7);
       slug = `${slug}-${uniqueId}`;
     }
+
+    await ensureTagsExist(tagsArray);
 
     const promptData: NewPromptData = {
         title: data.title,
         prompt: data.prompt,
         categoryId: data.categoryId,
         slug,
-        tags: tagsArray,
+        tags: tagsArray.map(t => t.toLowerCase()),
         isNew: true,
         createdAt: new Date(),
     };
@@ -251,20 +280,77 @@ export function AddPromptForm({ categories }: AddPromptFormProps) {
                     control={form.control}
                     name="categoryId"
                     render={({ field }) => (
-                    <FormItem>
+                    <FormItem className="flex flex-col">
                         <FormLabel>Category</FormLabel>
-                        <Select onValueChange={field.onChange} defaultValue={field.value}>
-                        <FormControl>
-                            <SelectTrigger>
-                            <SelectValue placeholder="Select a category" />
-                            </SelectTrigger>
-                        </FormControl>
-                        <SelectContent>
-                            {categories.map(category => (
-                                <SelectItem key={category.id} value={category.id}>{category.name}</SelectItem>
-                            ))}
-                        </SelectContent>
-                        </Select>
+                        <Popover open={openCombobox} onOpenChange={setOpenCombobox}>
+                            <PopoverTrigger asChild>
+                                <FormControl>
+                                <Button
+                                    variant="outline"
+                                    role="combobox"
+                                    className={cn(
+                                    "w-full justify-between",
+                                    !field.value && "text-muted-foreground"
+                                    )}
+                                >
+                                    {field.value
+                                    ? categories.find(c => c.id === field.value)?.name
+                                    : "Select or create category"}
+                                    <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+                                </Button>
+                                </FormControl>
+                            </PopoverTrigger>
+                            <PopoverContent className="w-[--radix-popover-trigger-width] p-0">
+                                <Command shouldFilter={false}>
+                                    <CommandInput 
+                                      placeholder="Search or create category..."
+                                      onKeyDown={(e) => {
+                                        if (e.key === 'Enter' && e.currentTarget.value) {
+                                          e.preventDefault();
+                                          const existing = categories.find(c => c.name.toLowerCase() === e.currentTarget.value.toLowerCase());
+                                          if (!existing) {
+                                            handleCreateCategory(e.currentTarget.value);
+                                          }
+                                        }
+                                      }}
+                                    />
+                                    <CommandList>
+                                        <CommandEmpty>
+                                            <Button variant="ghost" className="w-full" onMouseDown={() => {
+                                                const input = document.querySelector('[cmdk-input]');
+                                                if(input instanceof HTMLInputElement && input.value){
+                                                    handleCreateCategory(input.value);
+                                                }
+                                            }}>
+                                                Create new category
+                                            </Button>
+                                        </CommandEmpty>
+                                        <CommandGroup>
+                                            {categories.map((category) => (
+                                            <CommandItem
+                                                value={category.name}
+                                                key={category.id}
+                                                onSelect={() => {
+                                                    form.setValue("categoryId", category.id)
+                                                    setOpenCombobox(false)
+                                                }}
+                                            >
+                                                <Check
+                                                className={cn(
+                                                    "mr-2 h-4 w-4",
+                                                    category.id === field.value
+                                                    ? "opacity-100"
+                                                    : "opacity-0"
+                                                )}
+                                                />
+                                                {category.name}
+                                            </CommandItem>
+                                            ))}
+                                        </CommandGroup>
+                                    </CommandList>
+                                </Command>
+                            </PopoverContent>
+                        </Popover>
                         <FormMessage />
                     </FormItem>
                     )}
