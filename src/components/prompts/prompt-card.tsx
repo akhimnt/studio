@@ -10,7 +10,6 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { PromptCopyButton } from './prompt-copy-button';
 
 interface PromptCardProps {
   prompt: Prompt;
@@ -44,7 +43,7 @@ export function PromptCard({ prompt }: PromptCardProps) {
           </div>
         </Link>
       </CardHeader>
-      <CardContent className="flex-grow p-4">
+      <CardContent className="flex-grow p-4 pb-2">
         <Link href={`/prompt/${prompt.id}`} className="block">
           <h3 className="mb-2 text-lg font-semibold leading-tight hover:text-primary line-clamp-2">
             {prompt.title}
@@ -58,9 +57,6 @@ export function PromptCard({ prompt }: PromptCardProps) {
           ))}
         </div>
       </CardContent>
-      <CardFooter className="p-4 pt-0">
-        <PromptCopyButton textToCopy={prompt.prompt} />
-      </CardFooter>
     </Card>
   );
 }
