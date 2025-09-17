@@ -13,7 +13,6 @@ export async function getPrompts(filters?: { query?: string, category?: string }
 
   if (filters?.category && filters.category !== 'all') {
     constraints.push(where('categoryId', '==', filters.category));
-    // Only order by `isNew` when a category is selected, matching the composite index.
     constraints.push(orderBy('isNew', 'desc'));
   }
   
