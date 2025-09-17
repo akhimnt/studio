@@ -56,7 +56,7 @@ export default async function PromptPage({ params }: Props) {
               {category && (
                   <div className="flex items-center gap-2 text-sm text-muted-foreground pt-2">
                     <Layers className="h-4 w-4" />
-                    <Link href={`/?category=${category.id}`} className="hover:underline">{category.name}</Link>
+                    <span>{category.name}</span>
                   </div>
                 )}
             </CardHeader>
