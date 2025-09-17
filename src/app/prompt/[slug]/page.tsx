@@ -53,22 +53,12 @@ export default async function PromptPage({ params }: Props) {
               <CardTitle className="text-3xl font-extrabold tracking-tight lg:text-4xl">
                 {prompt.title}
               </CardTitle>
-              <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground pt-2">
-                {category && (
-                  <div className="flex items-center gap-2">
+              {category && (
+                  <div className="flex items-center gap-2 text-sm text-muted-foreground pt-2">
                     <Layers className="h-4 w-4" />
                     <Link href={`/?category=${category.id}`} className="hover:underline">{category.name}</Link>
                   </div>
                 )}
-                <div className="flex items-center gap-2">
-                  <Tag className="h-4 w-4" />
-                  <div className="flex flex-wrap gap-1">
-                    {prompt.tags.map(tag => (
-                      <Badge key={tag} variant="secondary" className="font-normal">{tag}</Badge>
-                    ))}
-                  </div>
-                </div>
-              </div>
             </CardHeader>
             <CardContent>
               {prompt.outputImage && (
@@ -88,6 +78,16 @@ export default async function PromptPage({ params }: Props) {
                    <PromptActions prompt={plainPrompt} />
                  </div>
               </div>
+
+               <div className="flex items-center gap-2 mt-6">
+                  <Tag className="h-4 w-4 text-muted-foreground" />
+                  <div className="flex flex-wrap gap-1">
+                    {prompt.tags.map(tag => (
+                      <Badge key={tag} variant="secondary" className="font-normal">{tag}</Badge>
+                    ))}
+                  </div>
+                </div>
+
             </CardContent>
           </Card>
         </div>
@@ -128,4 +128,3 @@ export default async function PromptPage({ params }: Props) {
     </div>
   );
 }
-
