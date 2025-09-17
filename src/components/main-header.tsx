@@ -40,13 +40,6 @@ export function MainHeader() {
                   </NavigationMenuLink>
                 </Link>
               </NavigationMenuItem>
-              <NavigationMenuItem>
-                <Link href="/compatibility-checker" passHref>
-                  <NavigationMenuLink asChild>
-                     <span className={navLinkClass('/compatibility-checker')}>Compatibility</span>
-                  </NavigationMenuLink>
-                </Link>
-              </NavigationMenuItem>
             </NavigationMenuList>
           </NavigationMenu>
         </div>
