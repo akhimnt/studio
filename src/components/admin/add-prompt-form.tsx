@@ -108,10 +108,22 @@ const compressAndConvertToWebP = (file: File): Promise<string> => {
             img.src = event.target?.result as string;
             img.onload = () => {
                 const canvas = document.createElement('canvas');
-                const MAX_WIDTH = 800;
-                const scaleSize = MAX_WIDTH / img.width;
-                canvas.width = MAX_WIDTH;
-                canvas.height = img.height * scaleSize;
+                const MAX_SIDE = 512;
+                let { width, height } = img;
+
+                if (width > height) {
+                    if (width > MAX_SIDE) {
+                        height *= MAX_SIDE / width;
+                        width = MAX_SIDE;
+                    }
+                } else {
+                    if (height > MAX_SIDE) {
+                        width *= MAX_SIDE / height;
+                        height = MAX_SIDE;
+                    }
+                }
+                canvas.width = width;
+                canvas.height = height;
 
                 const ctx = canvas.getContext('2d');
                 if (!ctx) return reject('Could not get canvas context');
@@ -135,10 +147,22 @@ const addWatermark = (file: File): Promise<string> => {
             img.src = event.target?.result as string;
             img.onload = () => {
                 const canvas = document.createElement('canvas');
-                const MAX_WIDTH = 800;
-                const scaleSize = MAX_WIDTH / img.width;
-                canvas.width = MAX_WIDTH;
-                canvas.height = img.height * scaleSize;
+                const MAX_SIDE = 512;
+                 let { width, height } = img;
+
+                if (width > height) {
+                    if (width > MAX_SIDE) {
+                        height *= MAX_SIDE / width;
+                        width = MAX_SIDE;
+                    }
+                } else {
+                    if (height > MAX_SIDE) {
+                        width *= MAX_SIDE / height;
+                        height = MAX_SIDE;
+                    }
+                }
+                canvas.width = width;
+                canvas.height = height;
 
                 const ctx = canvas.getContext('2d');
                 if (!ctx) return reject('Could not get canvas context');
@@ -444,3 +468,5 @@ export function AddPromptForm({ categories: initialCategories }: AddPromptFormPr
     </Dialog>
   );
 }
+
+    
