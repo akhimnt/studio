@@ -52,6 +52,14 @@ export default async function PromptPage({ params }: Props) {
         {/* Image Column */}
         {hasImages && (
           <div className="flex flex-col gap-8">
+            {prompt.outputImage && (
+              <div>
+                <h2 className="mb-4 text-2xl font-bold tracking-tight text-foreground">Output Image</h2>
+                <div className="relative aspect-video w-full overflow-hidden rounded-lg border">
+                  <Image src={prompt.outputImage} alt="Output image" fill className="object-contain" />
+                </div>
+              </div>
+            )}
             {prompt.sourceImages && prompt.sourceImages.length > 0 && (
               <div>
                 <h2 className="mb-4 text-2xl font-bold tracking-tight text-foreground">Source Images</h2>
@@ -72,15 +80,6 @@ export default async function PromptPage({ params }: Props) {
                     </>
                    )}
                 </Carousel>
-              </div>
-            )}
-            
-            {prompt.outputImage && (
-              <div>
-                <h2 className="mb-4 text-2xl font-bold tracking-tight text-foreground">Output Image</h2>
-                <div className="relative aspect-video w-full overflow-hidden rounded-lg border">
-                  <Image src={prompt.outputImage} alt="Output image" fill className="object-contain" />
-                </div>
               </div>
             )}
           </div>
