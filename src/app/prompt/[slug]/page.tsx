@@ -80,9 +80,9 @@ export default async function PromptPage({ params }: Props) {
                   />
                 </div>
               )}
-              <div className="prose prose-lg dark:prose-invert max-w-none rounded-lg border bg-secondary/50 p-6 relative">
+              <div className="prose prose-lg dark:prose-invert max-w-none rounded-lg border bg-secondary/50 p-6">
                 <p className="text-base">{prompt.prompt}</p>
-                 <div className="absolute top-2 right-2">
+                 <div className="mt-4 flex justify-end">
                    <PromptActions prompt={prompt} />
                  </div>
               </div>
