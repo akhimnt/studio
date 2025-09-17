@@ -21,10 +21,10 @@ export function PromptCard({ prompt }: PromptCardProps) {
   const displayImage = prompt.outputImage || placeholderImage?.imageUrl;
 
   return (
-    <Card className="flex h-full flex-col overflow-hidden transition-shadow duration-300 hover:shadow-lg">
+    <Card className="flex h-full flex-col overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
       <CardHeader className="p-0">
         <Link href={`/prompt/${prompt.id}`} className="block">
-          <div className="relative aspect-[3/2] w-full">
+          <div className="relative aspect-video w-full">
             {displayImage ? (
               <Image
                 src={displayImage}
@@ -46,9 +46,9 @@ export function PromptCard({ prompt }: PromptCardProps) {
       </CardHeader>
       <CardContent className="flex-grow p-4">
         <Link href={`/prompt/${prompt.id}`} className="block">
-          <CardTitle className="mb-2 text-lg font-semibold leading-tight hover:text-primary">
+          <h3 className="mb-2 text-lg font-semibold leading-tight hover:text-primary line-clamp-2">
             {prompt.title}
-          </CardTitle>
+          </h3>
         </Link>
         <div className="flex flex-wrap gap-1">
           {prompt.tags.slice(0, 3).map((tag) => (

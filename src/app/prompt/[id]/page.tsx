@@ -46,10 +46,10 @@ export default async function PromptPage({ params }: Props) {
   const category = categories.find((c) => c.id === prompt.categoryId);
 
   return (
-    <div className="container mx-auto max-w-4xl py-8">
+    <div className="container mx-auto max-w-4xl py-8 sm:py-12">
       <Card>
         <CardHeader>
-          <CardTitle className="font-headline text-3xl font-extrabold tracking-tight lg:text-4xl">
+          <CardTitle className="text-3xl font-extrabold tracking-tight lg:text-4xl">
             {prompt.title}
           </CardTitle>
           <div className="flex flex-wrap items-center gap-4 pt-2 text-sm text-muted-foreground">
@@ -72,21 +72,11 @@ export default async function PromptPage({ params }: Props) {
           </div>
         </CardHeader>
         <CardContent>
-          {prompt.outputImage && (
-            <>
-              <Separator className="my-4" />
-              <p className="mb-4 text-lg font-semibold text-foreground">Output Image:</p>
-              <div className="relative mb-6 aspect-video w-full overflow-hidden rounded-lg border">
-                <Image src={prompt.outputImage} alt="Output image" fill className="object-contain" />
-              </div>
-            </>
-          )}
-
            {prompt.sourceImages && prompt.sourceImages.length > 0 && (
             <>
-              <Separator className="my-4" />
-              <p className="mb-4 text-lg font-semibold text-foreground">Source Images:</p>
-              <Carousel className="mb-6 w-full max-w-xl mx-auto">
+              <Separator className="my-6" />
+              <h3 className="mb-4 text-xl font-semibold text-foreground">Source Images:</h3>
+              <Carousel className="mb-6 w-full max-w-2xl mx-auto">
                 <CarouselContent>
                   {prompt.sourceImages.map((src, index) => (
                     <CarouselItem key={index}>
@@ -96,15 +86,25 @@ export default async function PromptPage({ params }: Props) {
                     </CarouselItem>
                   ))}
                 </CarouselContent>
-                <CarouselPrevious />
-                <CarouselNext />
+                <CarouselPrevious className="hidden sm:flex" />
+                <CarouselNext className="hidden sm:flex" />
               </Carousel>
             </>
           )}
+          
+          {prompt.outputImage && (
+            <>
+              <Separator className="my-6" />
+              <h3 className="mb-4 text-xl font-semibold text-foreground">Output Image:</h3>
+              <div className="relative mb-6 aspect-video w-full overflow-hidden rounded-lg border">
+                <Image src={prompt.outputImage} alt="Output image" fill className="object-contain" />
+              </div>
+            </>
+          )}
 
-          <Separator className="my-4" />
-          <p className="mb-6 text-lg font-semibold text-foreground">The Prompt:</p>
-          <div className="prose prose-lg dark:prose-invert max-w-none rounded-md border bg-muted p-6">
+          <Separator className="my-6" />
+          <h3 className="mb-4 text-xl font-semibold text-foreground">The Prompt:</h3>
+          <div className="prose prose-lg dark:prose-invert max-w-none rounded-lg border bg-secondary/50 p-6">
             <p>{prompt.prompt}</p>
           </div>
           <div className="mt-6">

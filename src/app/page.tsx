@@ -16,12 +16,12 @@ export default async function Home({
   const categories = await getCategories();
 
   return (
-    <div className="container mx-auto max-w-7xl px-4 py-8">
+    <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
       <header className="mb-8 text-center">
-        <h1 className="font-headline text-4xl font-extrabold tracking-tight lg:text-5xl">
+        <h1 className="text-4xl font-extrabold tracking-tight lg:text-5xl">
           Discover Your Next Great Prompt
         </h1>
-        <p className="mt-4 text-lg text-muted-foreground">
+        <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">
           Browse our curated collection of AI prompts for any use case.
         </p>
       </header>

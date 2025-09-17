@@ -19,7 +19,7 @@ export default async function AdminDashboard() {
     <div className="space-y-8">
       <div className="flex items-center justify-between space-y-2">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Admin Dashboard</h1>
+          <h2 className="text-3xl font-bold tracking-tight">Admin Dashboard</h2>
           <p className="text-muted-foreground">
             An overview of your PromptVerse content.
           </p>
@@ -61,7 +61,7 @@ export default async function AdminDashboard() {
         </Card>
       </div>
        <div>
-        <h2 className="text-2xl font-bold tracking-tight mb-4">Quick Actions</h2>
+        <h3 className="text-2xl font-bold tracking-tight mb-4">Quick Actions</h3>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             <Card className="p-6 flex flex-col justify-center items-center">
                 <h3 className="text-lg font-semibold mb-2">Manage Prompts</h3>
@@ -76,12 +76,12 @@ export default async function AdminDashboard() {
                     <SeedDatabaseButton />
                 </div>
             </Card>
-             <Card className="p-6 flex flex-col justify-center items-center bg-secondary">
+             <Card className="p-6 flex flex-col justify-center items-center bg-secondary/50">
                 <h3 className="text-lg font-semibold mb-2">Manage Categories</h3>
                 <p className="text-sm text-muted-foreground mb-4 text-center">Coming soon.</p>
                 <Button disabled>Go to Categories</Button>
             </Card>
-             <Card className="p-6 flex flex-col justify-center items-center bg-secondary">
+             <Card className="p-6 flex flex-col justify-center items-center bg-secondary/50">
                 <h3 className="text-lg font-semibold mb-2">Manage Tags</h3>
                 <p className="text-sm text-muted-foreground mb-4 text-center">Coming soon.</p>
                 <Button disabled>Go to Tags</Button>

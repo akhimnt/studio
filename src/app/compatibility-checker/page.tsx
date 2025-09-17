@@ -78,12 +78,12 @@ export default function CompatibilityCheckerPage() {
   };
 
   return (
-    <div className="container mx-auto max-w-4xl py-8">
+    <div className="container mx-auto max-w-4xl py-8 sm:py-12">
       <header className="mb-8 text-center">
-        <h1 className="font-headline text-4xl font-extrabold tracking-tight lg:text-5xl">
+        <h1 className="text-4xl font-extrabold tracking-tight lg:text-5xl">
           AI Prompt Compatibility Checker
         </h1>
-        <p className="mt-4 text-lg text-muted-foreground">
+        <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">
           Check if your prompt is compatible with a target LLM and get suggestions.
         </p>
       </header>
