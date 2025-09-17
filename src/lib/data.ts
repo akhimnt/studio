@@ -1,4 +1,5 @@
 
+
 import { collection, getDocs, query, where, getDoc, doc, limit, orderBy, QueryConstraint } from 'firebase/firestore';
 import { db } from './firebase';
 import { Prompt, Category, Tag } from '@/lib/types';
@@ -51,14 +52,21 @@ export async function getPromptBySlug(slug: string): Promise<Prompt | undefined>
   if (!slug) {
     return undefined;
   }
-  // This is a temporary workaround. For production, you should create an index on the 'slug' field in Firestore.
-  const promptsCol = collection(db, 'prompts');
-  const snapshot = await getDocs(promptsCol);
-  const prompts = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Prompt));
   
-  const prompt = prompts.find(p => p.slug === slug);
-  return prompt;
+  const promptsCol = collection(db, 'prompts');
+  // For production, you should create a composite index on the 'slug' field in Firestore
+  // to make this query more efficient.
+  const q = query(promptsCol, where('slug', '==', slug), limit(1));
+  const snapshot = await getDocs(q);
+
+  if (snapshot.empty) {
+    return undefined;
+  }
+
+  const promptDoc = snapshot.docs[0];
+  return { id: promptDoc.id, ...promptDoc.data() } as Prompt;
 }
+
 
 export async function getCategories(): Promise<Category[]> {
   const categoriesCol = collection(db, 'categories');
