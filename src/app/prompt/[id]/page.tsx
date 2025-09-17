@@ -63,23 +63,13 @@ export default async function PromptPage({ params }: Props) {
             {prompt.sourceImages && prompt.sourceImages.length > 0 && (
               <div>
                 <h2 className="mb-4 text-2xl font-bold tracking-tight text-foreground">Source Images</h2>
-                <Carousel className="w-full">
-                  <CarouselContent>
-                    {prompt.sourceImages.map((src, index) => (
-                      <CarouselItem key={index}>
-                        <div className="relative aspect-video w-full overflow-hidden rounded-lg border">
-                          <Image src={src} alt={`Source image ${index + 1}`} fill className="object-contain" />
-                        </div>
-                      </CarouselItem>
-                    ))}
-                  </CarouselContent>
-                   {prompt.sourceImages.length > 1 && (
-                    <>
-                        <CarouselPrevious className="hidden sm:flex" />
-                        <CarouselNext className="hidden sm:flex" />
-                    </>
-                   )}
-                </Carousel>
+                <div className="grid grid-cols-2 gap-4">
+                  {prompt.sourceImages.map((src, index) => (
+                    <div key={index} className="relative aspect-square w-full overflow-hidden rounded-lg border">
+                      <Image src={src} alt={`Source image ${index + 1}`} fill className="object-contain" />
+                    </div>
+                  ))}
+                </div>
               </div>
             )}
           </div>
