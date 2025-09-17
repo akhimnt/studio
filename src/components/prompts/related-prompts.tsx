@@ -1,5 +1,6 @@
 import { getRelatedPrompts } from '@/lib/data';
 import { PromptCard } from './prompt-card';
+import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 
 interface RelatedPromptsProps {
   currentPromptId: string;
@@ -15,13 +16,17 @@ export async function RelatedPrompts({ currentPromptId, categoryId, tags }: Rela
   }
 
   return (
-    <div className="mt-12">
-      <h2 className="mb-6 text-2xl font-bold tracking-tight">Related Prompts</h2>
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {relatedPrompts.map(prompt => (
-          <PromptCard key={prompt.id} prompt={prompt} />
-        ))}
-      </div>
-    </div>
+    <Card>
+      <CardHeader>
+        <CardTitle>Related Prompts</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <div className="grid grid-cols-2 gap-4">
+          {relatedPrompts.map(prompt => (
+            <PromptCard key={prompt.id} prompt={prompt} />
+          ))}
+        </div>
+      </CardContent>
+    </Card>
   );
 }
