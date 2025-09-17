@@ -4,6 +4,8 @@ import { ThemeProvider } from '@/components/theme-provider';
 import { Toaster } from '@/components/ui/toaster';
 import { MainHeader } from '@/components/main-header';
 import { Inter } from 'next/font/google';
+import { Suspense } from 'react';
+import { PageSpinner } from '@/components/page-spinner';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 
@@ -28,7 +30,9 @@ export default function RootLayout({
         >
           <div className="relative flex min-h-screen flex-col bg-background">
             <MainHeader />
-            <main className="flex-1">{children}</main>
+            <main className="flex-1">
+              <Suspense fallback={<PageSpinner />}>{children}</Suspense>
+            </main>
           </div>
           <Toaster />
         </ThemeProvider>
