@@ -1,14 +1,14 @@
 "use client";
 
 import { Copy } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { Button, ButtonProps } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 
-interface PromptCopyButtonProps {
+interface PromptCopyButtonProps extends ButtonProps {
   textToCopy: string;
 }
 
-export function PromptCopyButton({ textToCopy }: PromptCopyButtonProps) {
+export function PromptCopyButton({ textToCopy, variant = "outline", ...props }: PromptCopyButtonProps) {
   const { toast } = useToast();
 
   const handleCopy = () => {
@@ -28,7 +28,7 @@ export function PromptCopyButton({ textToCopy }: PromptCopyButtonProps) {
   };
 
   return (
-    <Button onClick={handleCopy} variant="outline" className="w-full">
+    <Button onClick={handleCopy} variant={variant} className="w-full" {...props}>
       <Copy className="mr-2 h-4 w-4" />
       Copy Prompt
     </Button>
