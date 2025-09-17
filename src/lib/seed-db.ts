@@ -144,7 +144,7 @@ export async function seedDatabase() {
       const { id, ...promptData } = prompt;
       const docRef = doc(promptsCol, id);
       const slug = slugify(prompt.title);
-      batch.set(docRef, { ...promptData, slug });
+      batch.set(docRef, { ...promptData, slug, createdAt: new Date() });
     });
 
     const categoriesCol = collection(db, 'categories');

@@ -74,6 +74,10 @@ export async function getTags(): Promise<Tag[]> {
 }
 
 export async function getRelatedPrompts(currentPromptId: string, categoryId: string, tags: string[]): Promise<Prompt[]> {
+  if (!categoryId) {
+    return [];
+  }
+  
   const promptsCol = collection(db, 'prompts');
   
   // Get all prompts in the same category
