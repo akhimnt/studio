@@ -37,9 +37,6 @@ export function PromptCard({ prompt }: PromptCardProps) {
                 <span className="text-muted-foreground">No Image</span>
               </div>
             )}
-            {prompt.isNew && (
-              <Badge className="absolute right-2 top-2" variant="destructive">NEW</Badge>
-            )}
           </div>
         </Link>
       </CardHeader>
