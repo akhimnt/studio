@@ -34,4 +34,3 @@ export function PromptCopyButton({ textToCopy, variant = "outline", ...props }: 
     </Button>
   );
 }
-

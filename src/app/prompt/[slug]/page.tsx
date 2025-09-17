@@ -5,7 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { getPromptBySlug, getCategories, getRelatedPrompts } from '@/lib/data';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { PromptCopyButton } from '@/components/prompts/prompt-copy-button';
+import { PromptActions } from '@/components/prompts/prompt-actions';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { Layers, Tag } from 'lucide-react';
@@ -83,7 +83,7 @@ export default async function PromptPage({ params }: Props) {
               <div className="prose prose-lg dark:prose-invert max-w-none rounded-lg border bg-secondary/50 p-6 relative">
                 <p className="text-base">{prompt.prompt}</p>
                  <div className="absolute top-2 right-2">
-                   <PromptCopyButton textToCopy={prompt.prompt} variant="default" size="sm" />
+                   <PromptActions prompt={prompt} />
                  </div>
               </div>
             </CardContent>
@@ -126,4 +126,3 @@ export default async function PromptPage({ params }: Props) {
     </div>
   );
 }
-
