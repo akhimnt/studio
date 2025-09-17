@@ -87,7 +87,7 @@ export default async function PromptPage({ params }: Props) {
 
         {/* Details Column */}
         <div className="flex flex-col">
-           <Card className="flex-grow flex flex-col">
+           <Card>
             <CardHeader>
               <CardTitle className="text-3xl font-extrabold tracking-tight lg:text-4xl">
                 {prompt.title}
@@ -111,8 +111,8 @@ export default async function PromptPage({ params }: Props) {
                 </div>
               </div>
             </CardHeader>
-            <CardContent className="flex-grow flex flex-col">
-              <div className="prose prose-lg dark:prose-invert max-w-none flex-grow rounded-lg border bg-secondary/50 p-6">
+            <CardContent>
+              <div className="prose prose-lg dark:prose-invert max-w-none rounded-lg border bg-secondary/50 p-6">
                 <p className="text-base">{prompt.prompt}</p>
               </div>
               <div className="mt-6">
