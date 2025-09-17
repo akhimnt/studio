@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { addDoc, collection } from 'firebase/firestore';
+import { addDoc, collection, getDocs, query, where } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { Button } from '@/components/ui/button';
 import {
@@ -144,7 +144,18 @@ export function AddPromptForm({ categories }: AddPromptFormProps) {
   const onSubmit = async (data: FormValues) => {
     setIsSaving(true);
     const tagsArray = data.tags.split(',').map(tag => tag.trim()).filter(Boolean);
-    const slug = slugify(data.title);
+    let slug = slugify(data.title);
+
+    // Check if slug exists
+    const promptsRef = collection(db, 'prompts');
+    const q = query(promptsRef, where("slug", "==", slug));
+    const querySnapshot = await getDocs(q);
+
+    if (!querySnapshot.empty) {
+      // If slug exists, append a short unique ID
+      const uniqueId = Math.random().toString(36).substring(2, 7);
+      slug = `${slug}-${uniqueId}`;
+    }
 
     const promptData: NewPromptData = {
         title: data.title,
