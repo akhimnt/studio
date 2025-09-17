@@ -44,7 +44,7 @@ export default async function PromptPage({ params }: Props) {
 
   return (
     <div className="container mx-auto max-w-7xl py-8 sm:py-12">
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-3 lg:gap-8">
         
         {/* Left/Main Column */}
         <div className="lg:col-span-2 space-y-6">
@@ -93,7 +93,7 @@ export default async function PromptPage({ params }: Props) {
         </div>
 
         {/* Right Column */}
-        <div className="space-y-6">
+        <div className="space-y-6 mt-8 lg:mt-0">
           {prompt.sourceImages && prompt.sourceImages.length > 0 && (
             <Card>
               <CardHeader>
@@ -115,16 +115,17 @@ export default async function PromptPage({ params }: Props) {
               </CardContent>
             </Card>
           )}
+          
+          <Separator className="lg:hidden" />
+
+          <RelatedPrompts 
+            currentPromptId={prompt.id} 
+            categoryId={prompt.categoryId} 
+            tags={prompt.tags} 
+          />
         </div>
       </div>
-      
-      <Separator className="my-12" />
-
-      <RelatedPrompts 
-        currentPromptId={prompt.id} 
-        categoryId={prompt.categoryId} 
-        tags={prompt.tags} 
-      />
     </div>
   );
 }
+
