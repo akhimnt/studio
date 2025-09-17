@@ -16,10 +16,10 @@ import {
 } from "@/components/ui/sidebar";
 
 const menuItems = [
-  { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/admin/prompts", label: "Prompts", icon: BotMessageSquare },
-  { href: "/admin/categories", label: "Categories", icon: Layers, disabled: true },
-  { href: "/admin/tags", label: "Tags", icon: Tag, disabled: true },
+  { href: "/admin989872", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/admin989872/prompts", label: "Prompts", icon: BotMessageSquare },
+  { href: "/admin989872/categories", label: "Categories", icon: Layers, disabled: true },
+  { href: "/admin989872/tags", label: "Tags", icon: Tag, disabled: true },
 ];
 
 export function AdminSidebar() {
@@ -29,7 +29,7 @@ export function AdminSidebar() {
     <Sidebar collapsible="icon">
       <SidebarHeader className="border-b">
         <div className="flex w-full items-center justify-between p-2">
-            <Link href="/admin"><Logo /></Link>
+            <Link href="/admin989872"><Logo /></Link>
             <div className="block md:hidden">
               <SidebarTrigger><Home /></SidebarTrigger>
             </div>

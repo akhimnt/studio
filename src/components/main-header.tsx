@@ -44,9 +44,6 @@ export function MainHeader() {
           </NavigationMenu>
         </div>
         <div className="flex flex-1 items-center justify-end space-x-2">
-          <Link href="/admin">
-            <Button variant="outline">Admin Panel</Button>
-          </Link>
           <ThemeToggle />
         </div>
       </div>
