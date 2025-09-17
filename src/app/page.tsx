@@ -27,9 +27,7 @@ export default async function Home({
       </header>
 
       <div className="sticky top-[65px] z-10 -mx-4 mb-6 bg-background/80 px-4 py-4 backdrop-blur-md sm:top-[69px]">
-        <Suspense fallback={<Skeleton className="h-10 w-full" />}>
-          <PromptFilters categories={categories} />
-        </Suspense>
+        <PromptFilters categories={categories} />
       </div>
 
       <main>
