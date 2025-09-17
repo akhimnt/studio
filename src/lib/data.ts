@@ -1,5 +1,3 @@
-
-
 import { collection, getDocs, query, where, getDoc, doc, limit, orderBy, QueryConstraint } from 'firebase/firestore';
 import { db } from './firebase';
 import { Prompt, Category, Tag } from '@/lib/types';
