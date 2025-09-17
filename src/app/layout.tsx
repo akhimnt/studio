@@ -8,7 +8,7 @@ import { Inter } from 'next/font/google';
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 
 export const metadata: Metadata = {
-  title: 'PromptVerse - Discover Your Next Great AI Prompt',
+  title: 'CopyPastePrompts.net - Discover Your Next Great AI Prompt',
   description: 'Browse and search thousands of AI prompts for various use cases, check prompt compatibility with different LLMs, and enhance your creative and development workflows.',
 };
 

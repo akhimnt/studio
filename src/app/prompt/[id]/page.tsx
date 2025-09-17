@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   return {
-    title: `${prompt.title} | PromptVerse`,
+    title: `${prompt.title} | CopyPastePrompts.net`,
     description: prompt.prompt.substring(0, 150) + '...',
   };
 }

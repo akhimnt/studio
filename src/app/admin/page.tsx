@@ -21,7 +21,7 @@ export default async function AdminDashboard() {
         <div>
           <h2 className="text-3xl font-bold tracking-tight">Admin Dashboard</h2>
           <p className="text-muted-foreground">
-            An overview of your PromptVerse content.
+            An overview of your CopyPastePrompts.net content.
           </p>
         </div>
         <Link href="/">
