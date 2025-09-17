@@ -7,13 +7,6 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { PromptCopyButton } from '@/components/prompts/prompt-copy-button';
 import { RelatedPrompts } from '@/components/prompts/related-prompts';
 import { Layers, Tag } from 'lucide-react';
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "@/components/ui/carousel"
 
 type Props = {
   params: { id: string };
@@ -44,7 +37,6 @@ export default async function PromptPage({ params }: Props) {
 
   const category = categories.find((c) => c.id === prompt.categoryId);
   const hasImages = (prompt.sourceImages && prompt.sourceImages.length > 0) || prompt.outputImage;
-
 
   return (
     <div className="container mx-auto max-w-7xl py-8 sm:py-12">
@@ -112,7 +104,6 @@ export default async function PromptPage({ params }: Props) {
           </Card>
         </div>
       </div>
-
 
       <RelatedPrompts
         currentPromptId={prompt.id}
