@@ -43,7 +43,7 @@ export default async function PromptPage({ params }: Props) {
   const plainPrompt = JSON.parse(JSON.stringify(prompt));
 
   return (
-    <div className="container mx-auto max-w-7xl py-8 sm:py-12">
+    <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
       <div className="grid grid-cols-1 lg:grid-cols-3 lg:gap-8">
         
         {/* Left/Main Column */}
