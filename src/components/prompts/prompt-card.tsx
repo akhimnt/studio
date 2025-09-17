@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import Image from 'next/image';
 import { Prompt } from '@/lib/types';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -8,6 +7,7 @@ import {
   CardHeader,
 } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { TransitionLink } from '../transition-link';
 
 interface PromptCardProps {
   prompt: Prompt;
@@ -21,7 +21,7 @@ export function PromptCard({ prompt, showTags = true }: PromptCardProps) {
   return (
     <Card className="flex h-full flex-col overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
       <CardHeader className="p-0">
-        <Link href={`/prompt/${prompt.slug}`} className="block">
+        <TransitionLink href={`/prompt/${prompt.slug}`} className="block">
           <div className="relative aspect-video w-full">
             {displayImage ? (
               <Image
@@ -37,14 +37,14 @@ export function PromptCard({ prompt, showTags = true }: PromptCardProps) {
               </div>
             )}
           </div>
-        </Link>
+        </TransitionLink>
       </CardHeader>
       <CardContent className="flex-grow p-4 pb-2">
-        <Link href={`/prompt/${prompt.slug}`} className="block">
+        <TransitionLink href={`/prompt/${prompt.slug}`} className="block">
           <h3 className="mb-2 text-lg font-semibold leading-tight hover:text-primary line-clamp-2">
             {prompt.title}
           </h3>
-        </Link>
+        </TransitionLink>
         {showTags && (
           <div className="flex flex-wrap gap-1">
             {prompt.tags.slice(0, 3).map((tag) => (

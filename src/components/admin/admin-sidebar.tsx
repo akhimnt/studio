@@ -1,6 +1,5 @@
 'use client';
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BotMessageSquare, Home, Layers, LayoutDashboard, Tag } from "lucide-react";
 
@@ -14,6 +13,7 @@ import {
   SidebarMenuButton,
   SidebarTrigger
 } from "@/components/ui/sidebar";
+import { TransitionLink } from "../transition-link";
 
 const menuItems = [
   { href: "/admin989872", label: "Dashboard", icon: LayoutDashboard },
@@ -29,7 +29,7 @@ export function AdminSidebar() {
     <Sidebar collapsible="icon">
       <SidebarHeader className="border-b">
         <div className="flex w-full items-center justify-between p-2">
-            <Link href="/admin989872"><Logo /></Link>
+            <TransitionLink href="/admin989872"><Logo /></TransitionLink>
             <div className="block md:hidden">
               <SidebarTrigger><Home /></SidebarTrigger>
             </div>
@@ -39,7 +39,7 @@ export function AdminSidebar() {
         <SidebarMenu>
           {menuItems.map((item) => (
             <SidebarMenuItem key={item.label}>
-              <Link href={item.href} passHref>
+              <TransitionLink href={item.href} passHref>
                   <SidebarMenuButton
                     as="a"
                     isActive={pathname === item.href}
@@ -50,7 +50,7 @@ export function AdminSidebar() {
                       <item.icon />
                       <span>{item.label}</span>
                   </SidebarMenuButton>
-              </Link>
+              </TransitionLink>
             </SidebarMenuItem>
           ))}
         </SidebarMenu>

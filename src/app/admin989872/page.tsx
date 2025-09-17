@@ -7,8 +7,8 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { BotMessageSquare, Layers, Tag } from "lucide-react";
-import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { TransitionLink } from "@/components/transition-link";
 
 export default async function AdminDashboard() {
   const prompts = await getPrompts();
@@ -24,9 +24,9 @@ export default async function AdminDashboard() {
             An overview of your CopyPastePrompts.net content.
           </p>
         </div>
-        <Link href="/">
+        <TransitionLink href="/">
             <Button variant="outline">View Site</Button>
-        </Link>
+        </TransitionLink>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -66,7 +66,7 @@ export default async function AdminDashboard() {
             <Card className="p-6 flex flex-col justify-center items-center">
                 <h3 className="text-lg font-semibold mb-2">Manage Prompts</h3>
                 <p className="text-sm text-muted-foreground mb-4 text-center">Add, edit, or delete prompts.</p>
-                <Link href="/admin989872/prompts"><Button>Go to Prompts</Button></Link>
+                <TransitionLink href="/admin989872/prompts"><Button>Go to Prompts</Button></TransitionLink>
             </Card>
              <Card className="p-6 flex flex-col justify-center items-center bg-secondary/50">
                 <h3 className="text-lg font-semibold mb-2">Manage Categories</h3>

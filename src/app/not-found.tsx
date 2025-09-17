@@ -1,7 +1,7 @@
 
 import { Button } from "@/components/ui/button";
 import { SearchX } from "lucide-react";
-import Link from "next/link";
+import { TransitionLink } from "@/components/transition-link";
 
 export default function NotFound() {
   return (
@@ -11,9 +11,9 @@ export default function NotFound() {
       <p className="text-muted-foreground">
         Sorry, we couldn't find the page you were looking for.
       </p>
-      <Link href="/">
+      <TransitionLink href="/">
         <Button variant="outline">Return to Homepage</Button>
-      </Link>
+      </TransitionLink>
     </div>
   );
 }
