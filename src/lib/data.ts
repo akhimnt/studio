@@ -13,9 +13,9 @@ export async function getPrompts(filters?: { query?: string, category?: string }
 
   if (filters?.category && filters.category !== 'all') {
     constraints.push(where('categoryId', '==', filters.category));
+    // Only order by `isNew` when a category is selected, matching the composite index.
+    constraints.push(orderBy('isNew', 'desc'));
   }
-  
-  constraints.push(orderBy('isNew', 'desc'));
   
   const q = query(promptsCol, ...constraints);
   
@@ -29,6 +29,15 @@ export async function getPrompts(filters?: { query?: string, category?: string }
       p.prompt.toLowerCase().includes(aQuery) ||
       p.tags.some(t => t.toLowerCase().includes(aQuery))
     );
+  }
+
+  // If no category is selected, we sort here after fetching.
+  if (!filters?.category || filters.category === 'all') {
+    prompts.sort((a, b) => {
+      if (a.isNew && !b.isNew) return -1;
+      if (!a.isNew && b.isNew) return 1;
+      return 0;
+    });
   }
 
   return prompts;
