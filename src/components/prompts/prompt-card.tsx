@@ -18,19 +18,20 @@ interface PromptCardProps {
 
 export function PromptCard({ prompt }: PromptCardProps) {
   const placeholderImage = PlaceHolderImages.find(img => img.id === prompt.id);
+  const displayImage = prompt.outputImage || placeholderImage?.imageUrl;
 
   return (
     <Card className="flex h-full flex-col overflow-hidden transition-shadow duration-300 hover:shadow-lg">
       <CardHeader className="p-0">
         <Link href={`/prompt/${prompt.id}`} className="block">
           <div className="relative aspect-[3/2] w-full">
-            {placeholderImage ? (
+            {displayImage ? (
               <Image
-                src={placeholderImage.imageUrl}
+                src={displayImage}
                 alt={prompt.title}
                 fill
                 className="object-cover"
-                data-ai-hint={placeholderImage.imageHint}
+                data-ai-hint={placeholderImage?.imageHint}
               />
             ) : (
               <div className="flex h-full w-full items-center justify-center bg-secondary">

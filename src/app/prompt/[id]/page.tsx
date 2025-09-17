@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import Image from 'next/image';
 import { Metadata } from 'next';
 import { getPromptById, getCategories } from '@/lib/data';
 import { Badge } from '@/components/ui/badge';
@@ -7,6 +8,13 @@ import { PromptCopyButton } from '@/components/prompts/prompt-copy-button';
 import { RelatedPrompts } from '@/components/prompts/related-prompts';
 import { Separator } from '@/components/ui/separator';
 import { Layers, Tag } from 'lucide-react';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel"
 
 type Props = {
   params: { id: string };
@@ -64,6 +72,36 @@ export default async function PromptPage({ params }: Props) {
           </div>
         </CardHeader>
         <CardContent>
+          {prompt.outputImage && (
+            <>
+              <Separator className="my-4" />
+              <p className="mb-4 text-lg font-semibold text-foreground">Output Image:</p>
+              <div className="relative mb-6 aspect-video w-full overflow-hidden rounded-lg border">
+                <Image src={prompt.outputImage} alt="Output image" fill className="object-contain" />
+              </div>
+            </>
+          )}
+
+           {prompt.sourceImages && prompt.sourceImages.length > 0 && (
+            <>
+              <Separator className="my-4" />
+              <p className="mb-4 text-lg font-semibold text-foreground">Source Images:</p>
+              <Carousel className="mb-6 w-full max-w-xl mx-auto">
+                <CarouselContent>
+                  {prompt.sourceImages.map((src, index) => (
+                    <CarouselItem key={index}>
+                      <div className="relative aspect-video w-full overflow-hidden rounded-lg border">
+                        <Image src={src} alt={`Source image ${index + 1}`} fill className="object-contain" />
+                      </div>
+                    </CarouselItem>
+                  ))}
+                </CarouselContent>
+                <CarouselPrevious />
+                <CarouselNext />
+              </Carousel>
+            </>
+          )}
+
           <Separator className="my-4" />
           <p className="mb-6 text-lg font-semibold text-foreground">The Prompt:</p>
           <div className="prose prose-lg dark:prose-invert max-w-none rounded-md border bg-muted p-6">
