@@ -39,8 +39,7 @@ export async function getPrompts(filters?: { query?: string, category?: string }
     prompts.sort((a, b) => {
       if (a.isNew && !b.isNew) return -1;
       if (!a.isNew && b.isNew) return 1;
-      // Fallback sort, perhaps by title or another field if createdAt is not available
-      return (a.title || '').localeCompare(b.title || '');
+      return 0; // Keep original order if status is the same, or add other sorting criteria
     });
   }
 

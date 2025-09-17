@@ -1,3 +1,4 @@
+
 import { Suspense } from 'react';
 import { getCategories, getPrompts } from '@/lib/data';
 import { PromptList } from '@/components/prompts/prompt-list';
