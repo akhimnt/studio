@@ -46,6 +46,10 @@ export function PromptActions({ prompt }: PromptActionsProps) {
         });
       }
     } catch (err) {
+       if (err instanceof Error && err.name === 'AbortError') {
+        // User cancelled the share operation, do nothing.
+        return;
+      }
       console.error('Failed to share: ', err);
       toast({
         title: "Failed to share",
