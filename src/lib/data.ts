@@ -47,7 +47,7 @@ export async function getPrompts(filters?: { query?: string, category?: string }
 }
 
 export async function getPromptBySlug(slug: string): Promise<Prompt | undefined> {
-  console.log(`[getPromptBySlug] Received slug: '${slug}'`);
+  console.log(`[getPromptBySlug] Searching for slug: '${slug}'`);
 
   if (!slug) {
     console.log('[getPromptBySlug] Slug is undefined or empty, returning undefined.');
