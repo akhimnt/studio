@@ -1,5 +1,6 @@
 
 
+
 import { collection, getDocs, query, where, getDoc, doc, limit, orderBy, QueryConstraint } from 'firebase/firestore';
 import { db } from './firebase';
 import { Prompt, Category, Tag } from '@/lib/types';
@@ -49,29 +50,16 @@ export async function getPrompts(filters?: { query?: string, category?: string }
 }
 
 export async function getPromptBySlug(slug: string): Promise<Prompt | undefined> {
-  if (!slug) {
+  const promptsCol = collection(db, 'prompts');
+  const q = query(promptsCol, where('slug', '==', slug), limit(1));
+  const snapshot = await getDocs(q);
+
+  if (snapshot.empty) {
     return undefined;
   }
-  
-  try {
-    const promptsCol = collection(db, 'prompts');
-    const snapshot = await getDocs(promptsCol);
-    const prompts = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Prompt));
-    
-    const requestedSlug = slug.toLowerCase().trim();
 
-    const foundPrompt = prompts.find(p => {
-      if (p.slug) {
-        return p.slug.toLowerCase().trim() === requestedSlug;
-      }
-      return false;
-    });
-
-    return foundPrompt;
-  } catch (error) {
-    console.error('[getPromptBySlug] Error fetching and filtering prompts:', error);
-    return undefined;
-  }
+  const promptDoc = snapshot.docs[0];
+  return { id: promptDoc.id, ...promptDoc.data() } as Prompt;
 }
 
 
