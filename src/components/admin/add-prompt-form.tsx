@@ -38,9 +38,10 @@ import {
 } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2, PlusCircle } from 'lucide-react';
-import type { Category, Prompt } from '@/lib/types';
+import type { Category } from '@/lib/types';
 import { slugify } from '@/lib/utils';
 
+// This represents the raw data from the form
 const formSchema = z.object({
   title: z.string().min(5, 'Title must be at least 5 characters.'),
   prompt: z.string().min(20, 'Prompt text must be at least 20 characters.'),
@@ -49,10 +50,20 @@ const formSchema = z.object({
 });
 
 type FormValues = z.infer<typeof formSchema>;
-type NewPromptData = Omit<Prompt, 'id' | 'tags'> & {
+
+// This represents the final data structure for Firestore
+type NewPromptData = {
+    title: string;
+    prompt: string;
+    categoryId: string;
+    slug: string;
     tags: string[];
+    isNew: boolean;
     createdAt: Date;
-}
+    sourceImages?: string[];
+    outputImage?: string;
+};
+
 
 interface AddPromptFormProps {
   categories: Omit<Category, 'count'>[];
@@ -136,7 +147,9 @@ export function AddPromptForm({ categories }: AddPromptFormProps) {
     const slug = slugify(data.title);
 
     const promptData: NewPromptData = {
-        ...data,
+        title: data.title,
+        prompt: data.prompt,
+        categoryId: data.categoryId,
         slug,
         tags: tagsArray,
         isNew: true,

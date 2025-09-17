@@ -29,12 +29,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function PromptPage({ params }: Props) {
   const prompt = await getPromptBySlug(params.slug);
-  const categories = await getCategories();
-
+  
   if (!prompt) {
     notFound();
   }
-
+  
+  const categories = await getCategories();
   const category = categories.find((c) => c.id === prompt.categoryId);
   const hasImages = (prompt.sourceImages && prompt.sourceImages.length > 0) || prompt.outputImage;
 
