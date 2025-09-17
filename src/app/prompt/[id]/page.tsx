@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import { Metadata } from 'next';
-import { getPromptById, getCategories } from '@/lib/data';
+import { getPromptBySlug, getCategories } from '@/lib/data';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { PromptCopyButton } from '@/components/prompts/prompt-copy-button';
@@ -9,11 +9,11 @@ import { RelatedPrompts } from '@/components/prompts/related-prompts';
 import { Layers, Tag } from 'lucide-react';
 
 type Props = {
-  params: { id: string };
+  params: { slug: string };
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const prompt = await getPromptById(params.id);
+  const prompt = await getPromptBySlug(params.slug);
 
   if (!prompt) {
     return {
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function PromptPage({ params }: Props) {
-  const prompt = await getPromptById(params.id);
+  const prompt = await getPromptBySlug(params.slug);
   const categories = await getCategories();
 
   if (!prompt) {

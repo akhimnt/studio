@@ -39,6 +39,7 @@ import {
 import { useToast } from '@/hooks/use-toast';
 import { Loader2, PlusCircle } from 'lucide-react';
 import type { Category, Prompt } from '@/lib/types';
+import { slugify } from '@/lib/utils';
 
 const formSchema = z.object({
   title: z.string().min(5, 'Title must be at least 5 characters.'),
@@ -132,9 +133,11 @@ export function AddPromptForm({ categories }: AddPromptFormProps) {
   const onSubmit = async (data: FormValues) => {
     setIsSaving(true);
     const tagsArray = data.tags.split(',').map(tag => tag.trim()).filter(Boolean);
+    const slug = slugify(data.title);
 
     const promptData: NewPromptData = {
         ...data,
+        slug,
         tags: tagsArray,
         isNew: true,
         createdAt: new Date(),

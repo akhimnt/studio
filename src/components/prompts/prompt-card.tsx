@@ -22,7 +22,7 @@ export function PromptCard({ prompt }: PromptCardProps) {
   return (
     <Card className="flex h-full flex-col overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
       <CardHeader className="p-0">
-        <Link href={`/prompt/${prompt.id}`} className="block">
+        <Link href={`/prompt/${prompt.slug}`} className="block">
           <div className="relative aspect-video w-full">
             {displayImage ? (
               <Image
@@ -44,7 +44,7 @@ export function PromptCard({ prompt }: PromptCardProps) {
         </Link>
       </CardHeader>
       <CardContent className="flex-grow p-4 pb-2">
-        <Link href={`/prompt/${prompt.id}`} className="block">
+        <Link href={`/prompt/${prompt.slug}`} className="block">
           <h3 className="mb-2 text-lg font-semibold leading-tight hover:text-primary line-clamp-2">
             {prompt.title}
           </h3>

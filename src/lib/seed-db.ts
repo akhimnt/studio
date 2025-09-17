@@ -2,6 +2,7 @@
 
 import { collection, writeBatch, getDocs, query, doc } from 'firebase/firestore';
 import { db } from './firebase';
+import { slugify } from './utils';
 
 const categories = [
   { id: 'dev', name: 'Development' },
@@ -142,7 +143,8 @@ export async function seedDatabase() {
     prompts.forEach((prompt) => {
       const { id, ...promptData } = prompt;
       const docRef = doc(promptsCol, id);
-      batch.set(docRef, promptData);
+      const slug = slugify(prompt.title);
+      batch.set(docRef, { ...promptData, slug });
     });
 
     const categoriesCol = collection(db, 'categories');

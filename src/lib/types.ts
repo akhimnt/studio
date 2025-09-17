@@ -11,6 +11,7 @@ export interface Category {
 
 export interface Prompt {
   id: string;
+  slug: string;
   title: string;
   prompt: string;
   tags: string[]; // array of tag names

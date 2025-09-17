@@ -33,15 +33,16 @@ export async function getPrompts(filters?: { query?: string, category?: string }
   return prompts;
 }
 
-export async function getPromptById(id: string): Promise<Prompt | undefined> {
-  const docRef = doc(db, 'prompts', id);
-  const docSnap = await getDoc(docRef);
-
-  if (docSnap.exists()) {
-    return { id: docSnap.id, ...docSnap.data() } as Prompt;
-  } else {
+export async function getPromptBySlug(slug: string): Promise<Prompt | undefined> {
+  const q = query(collection(db, 'prompts'), where('slug', '==', slug), limit(1));
+  const snapshot = await getDocs(q);
+  
+  if (snapshot.empty) {
     return undefined;
   }
+  
+  const doc = snapshot.docs[0];
+  return { id: doc.id, ...doc.data() } as Prompt;
 }
 
 export async function getCategories(): Promise<Category[]> {
