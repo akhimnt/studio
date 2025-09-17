@@ -48,21 +48,17 @@ export async function getPrompts(filters?: { query?: string, category?: string }
 }
 
 export async function getPromptBySlug(slug: string): Promise<Prompt | undefined> {
-  console.log('[getPromptBySlug] Searching for slug:', slug);
   if (!slug) {
-    console.log('[getPromptBySlug] Slug is undefined or empty, returning undefined.');
     return undefined;
   }
   const q = query(collection(db, 'prompts'), where('slug', '==', slug), limit(1));
   const snapshot = await getDocs(q);
   
   if (snapshot.empty) {
-    console.log('[getPromptBySlug] No document found with that slug.');
     return undefined;
   }
   
   const doc = snapshot.docs[0];
-  console.log('[getPromptBySlug] Found document:', { id: doc.id, ...doc.data() });
   return { id: doc.id, ...doc.data() } as Prompt;
 }
 

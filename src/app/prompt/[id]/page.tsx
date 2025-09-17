@@ -28,12 +28,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function PromptPage({ params }: Props) {
-  console.log('[Page] Received slug:', params.slug);
   const prompt = await getPromptBySlug(params.slug);
-  console.log('[Page] Fetched prompt data:', prompt);
   
   if (!prompt) {
-    console.log('[Page] Prompt not found, calling notFound()');
     notFound();
   }
   
