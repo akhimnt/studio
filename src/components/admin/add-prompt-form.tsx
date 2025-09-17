@@ -148,9 +148,9 @@ const addWatermark = (file: File): Promise<string> => {
                 
                 // Add watermark
                 const watermarkText = "copypasteprompts.net";
-                const padding = 10;
-                ctx.font = "14px Arial";
-                ctx.fillStyle = "rgba(255, 255, 255, 0.7)";
+                const padding = 15;
+                ctx.font = "bold 16px Inter, sans-serif";
+                ctx.fillStyle = "rgba(255, 255, 255, 0.75)";
                 ctx.textAlign = "right";
                 ctx.textBaseline = "bottom";
                 ctx.fillText(watermarkText, canvas.width - padding, canvas.height - padding);
