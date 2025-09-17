@@ -48,26 +48,16 @@ export async function getPrompts(filters?: { query?: string, category?: string }
 }
 
 export async function getPromptBySlug(slug: string): Promise<Prompt | undefined> {
-  console.log(`[getPromptBySlug] Received slug: "${slug}"`);
-
   const promptsCol = collection(db, 'prompts');
-  const snapshot = await getDocs(promptsCol);
-  const prompts = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Prompt));
+  const q = query(promptsCol, where('slug', '==', slug), limit(1));
+  const snapshot = await getDocs(q);
 
-  console.log(`[getPromptBySlug] Found ${prompts.length} total prompts in the database.`);
-  console.log('[getPromptBySlug] All fetched prompts:', JSON.stringify(prompts, null, 2));
-
-  const foundPrompt = prompts.find(p => p.slug?.trim().toLowerCase() === slug?.trim().toLowerCase());
-
-  if (foundPrompt) {
-    console.log(`[getPromptBySlug] Success: Found matching prompt for slug "${slug}"`);
-  } else {
-    console.log(`[getPromptBySlug] Failure: No matching prompt found for slug "${slug}".`);
-    const allSlugs = prompts.map(p => p.slug);
-    console.log('[getPromptBySlug] Available slugs in database:', allSlugs);
+  if (snapshot.empty) {
+    return undefined;
   }
 
-  return foundPrompt;
+  const promptDoc = snapshot.docs[0];
+  return { id: promptDoc.id, ...promptDoc.data() } as Prompt;
 }
 
 
