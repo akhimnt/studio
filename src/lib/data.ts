@@ -52,10 +52,7 @@ export async function getPromptBySlug(slug: string): Promise<Prompt | undefined>
   if (!slug) {
     return undefined;
   }
-  
   const promptsCol = collection(db, 'prompts');
-  // For production, you should create a composite index on the 'slug' field in Firestore
-  // to make this query more efficient.
   const q = query(promptsCol, where('slug', '==', slug), limit(1));
   const snapshot = await getDocs(q);
 
