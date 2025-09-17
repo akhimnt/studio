@@ -5,17 +5,16 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import {
   Card,
   CardContent,
-  CardFooter,
   CardHeader,
-  CardTitle,
 } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 
 interface PromptCardProps {
   prompt: Prompt;
+  showTags?: boolean;
 }
 
-export function PromptCard({ prompt }: PromptCardProps) {
+export function PromptCard({ prompt, showTags = true }: PromptCardProps) {
   const placeholderImage = PlaceHolderImages.find(img => img.id === prompt.id);
   const displayImage = prompt.outputImage || placeholderImage?.imageUrl;
 
@@ -46,13 +45,15 @@ export function PromptCard({ prompt }: PromptCardProps) {
             {prompt.title}
           </h3>
         </Link>
-        <div className="flex flex-wrap gap-1">
-          {prompt.tags.slice(0, 3).map((tag) => (
-            <Badge key={tag} variant="secondary" className="font-normal">
-              {tag}
-            </Badge>
-          ))}
-        </div>
+        {showTags && (
+          <div className="flex flex-wrap gap-1">
+            {prompt.tags.slice(0, 3).map((tag) => (
+              <Badge key={tag} variant="secondary" className="font-normal">
+                {tag}
+              </Badge>
+            ))}
+          </div>
+        )}
       </CardContent>
     </Card>
   );

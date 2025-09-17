@@ -23,7 +23,7 @@ export async function RelatedPrompts({ currentPromptId, categoryId, tags }: Rela
       <CardContent>
         <div className="grid grid-cols-2 gap-4">
           {relatedPrompts.map(prompt => (
-            <PromptCard key={prompt.id} prompt={prompt} />
+            <PromptCard key={prompt.id} prompt={prompt} showTags={false} />
           ))}
         </div>
       </CardContent>
