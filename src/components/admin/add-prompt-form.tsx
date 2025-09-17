@@ -126,6 +126,44 @@ const compressAndConvertToWebP = (file: File): Promise<string> => {
     });
 };
 
+const addWatermark = (file: File): Promise<string> => {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = (event) => {
+            const img = new Image();
+            img.src = event.target?.result as string;
+            img.onload = () => {
+                const canvas = document.createElement('canvas');
+                const MAX_WIDTH = 800;
+                const scaleSize = MAX_WIDTH / img.width;
+                canvas.width = MAX_WIDTH;
+                canvas.height = img.height * scaleSize;
+
+                const ctx = canvas.getContext('2d');
+                if (!ctx) return reject('Could not get canvas context');
+                
+                // Draw image
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                
+                // Add watermark
+                const watermarkText = "copypasteprompts.net";
+                const padding = 10;
+                ctx.font = "14px Arial";
+                ctx.fillStyle = "rgba(255, 255, 255, 0.7)";
+                ctx.textAlign = "right";
+                ctx.textBaseline = "bottom";
+                ctx.fillText(watermarkText, canvas.width - padding, canvas.height - padding);
+
+                const dataUrl = canvas.toDataURL('image/webp', 0.8);
+                resolve(dataUrl);
+            };
+            img.onerror = reject;
+        };
+        reader.onerror = reject;
+    });
+};
+
 
 export function AddPromptForm({ categories: initialCategories }: AddPromptFormProps) {
   const [open, setOpen] = useState(false);
@@ -157,8 +195,8 @@ export function AddPromptForm({ categories: initialCategories }: AddPromptFormPr
 
   const handleOutputImageChange = async (e: ChangeEvent<HTMLInputElement>) => {
       if (e.target.files && e.target.files[0]) {
-          const compressedImage = await compressAndConvertToWebP(e.target.files[0]);
-          setOutputImage(compressedImage);
+          const watermarkedImage = await addWatermark(e.target.files[0]);
+          setOutputImage(watermarkedImage);
       }
   };
 
@@ -386,7 +424,7 @@ export function AddPromptForm({ categories: initialCategories }: AddPromptFormPr
                   <FormControl>
                       <Input type="file" accept="image/*" onChange={handleOutputImageChange} />
                   </FormControl>
-                  <FormDescription>Upload the final output image. It will be compressed and converted to WebP.</FormDescription>
+                  <FormDescription>Upload the final output image. It will be watermarked, compressed, and converted to WebP.</FormDescription>
               </FormItem>
 
             </div>
